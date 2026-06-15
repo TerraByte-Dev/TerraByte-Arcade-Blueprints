@@ -1,0 +1,13 @@
+{
+  "name": "terrabyte-arcade",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-agent toolkit for adding games to the Terrabyte Arcade.",
+  "type": "module",
+  "bin": {
+    "terrabyte-arcade": "./bin/cli.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

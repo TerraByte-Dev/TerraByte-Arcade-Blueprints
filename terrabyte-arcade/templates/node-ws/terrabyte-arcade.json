@@ -1,0 +1,9 @@
+{
+  "id": "REPLACE-ME",
+  "title": "REPLACE ME",
+  "subdomain": "REPLACE-ME",
+  "thumbnail": "/assets/games/REPLACE-ME.svg",
+  "players": "2-8",
+  "tags": ["multiplayer"],
+  "memLimitMb": 256
+}

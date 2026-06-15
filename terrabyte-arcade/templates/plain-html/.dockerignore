@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.env.*
+*.log
+.vscode
+.idea
+README.md
+Dockerfile
+.dockerignore
+terrabyte-arcade.json
+.DS_Store
+Thumbs.db
+node_modules
+src

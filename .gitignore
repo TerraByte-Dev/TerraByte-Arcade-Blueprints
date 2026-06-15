@@ -1,0 +1,19 @@
+# Build artifacts / deps (yours and your games')
+node_modules/
+dist/
+build/
+active-development/*/node_modules/
+active-development/*/dist/
+
+# Env / secrets — never commit these
+.env
+.env.*
+*.local
+secrets.txt
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
