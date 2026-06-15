@@ -5,8 +5,8 @@
 > can be dropped into the arcade and it will work.
 
 This blueprint is general — it works for **any** future game. Where a concrete
-example helps, it points at **four-ponq** (the first deployed game, in the
-home-arcade repo at `games/four-ponq/`).
+example helps, it points at **four-ponq** (the first deployed game). For complete,
+clonable worked examples, see **[TerraByte-Dev/terrabyte-arcade-games](https://github.com/TerraByte-Dev/terrabyte-arcade-games)**.
 
 **Read next:**
 - [The Wii HOME Menu](./02-wii-home-menu.md) — how the shared pause/nav overlay

@@ -18,3 +18,12 @@ The canonical, enforceable contract lives in
 [`../terrabyte-arcade/spec/CONTRACT.md`](../terrabyte-arcade/spec/CONTRACT.md) — when a
 blueprint and the spec disagree, the spec wins. Run
 `node ../terrabyte-arcade/bin/cli.mjs verify <your-game>` to check yourself against it.
+
+## Worked examples
+
+Five finished, contract-compliant games are published as public worked examples — read
+them alongside these docs:
+**[TerraByte-Dev/terrabyte-arcade-games](https://github.com/TerraByte-Dev/terrabyte-arcade-games)**.
+`necrobyte-rivals` is the richest multiplayer / netcode reference (used throughout **04**
+and **05**); `terrabyte-sports` shows the **06** session layer + **07** profile-name
+adoption; `platform-byte-racing` shows determinism / golden-replay testing.

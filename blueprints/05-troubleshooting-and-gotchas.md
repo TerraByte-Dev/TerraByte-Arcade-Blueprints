@@ -78,8 +78,8 @@ deploys, so a new visitor never gets a stale page:
   See the `location` blocks in `hub/Dockerfile` in the home-arcade repo.
 - A **multiplayer** game's Node static handler does the same: `index.html` →
   `no-cache`, hashed `/assets/*` → `immutable`. See `serveIndex()` and the
-  `cacheControl` choice in `games/four-ponq/server/index.ts` in the home-arcade
-  repo.
+  `cacheControl` choice in `necrobyte-rivals/server/index.ts` in the
+  `terrabyte-arcade-games` repo.
 
 `no-cache` does **not** mean "never store" — it means "always re-check with the
 server before reusing." So the *first* request after a deploy revalidates and
@@ -259,7 +259,7 @@ so a plain `ws://` URL is blocked by the browser as mixed/insecure content on an
 
 **The rule:** derive the WebSocket URL from the page's own location, and use
 `wss://` whenever the page is `https://`. This is exactly what four-ponq does
-(`games/four-ponq/src/net/client.ts` in the home-arcade repo):
+(`necrobyte-rivals/src/net/client.ts` in the `terrabyte-arcade-games` repo):
 
 ```js
 const proto = location.protocol === "https:" ? "wss" : "ws";
@@ -357,8 +357,8 @@ server.listen(PORT, HOST, () => { /* ... */ });
 ```
 
 This is exactly how four-ponq does it — see the `HOST = "0.0.0.0"` constant and
-the `server.listen(PORT, HOST, …)` call in `games/four-ponq/server/index.ts`
-(in the home-arcade repo). The container must also `EXPOSE 3000`.
+the `server.listen(PORT, HOST, …)` call in `necrobyte-rivals/server/index.ts`
+(in the `terrabyte-arcade-games` repo). The container must also `EXPOSE 3000`.
 
 > Strictly, a wrong bind address usually yields a *reachability* failure (502),
 > not a crash-loop — but it's the first thing to rule out when "the container is
@@ -376,8 +376,8 @@ to run as CommonJS. four-ponq solves it cleanly: the package is
 `"type": "module"`, but the server build writes a tiny
 `dist-server/package.json` containing `{"type":"commonjs"}`, which tells Node to
 run *that folder's* output as CommonJS even though the parent package is ESM.
-See the `build:server` script in `games/four-ponq/package.json` and the note in
-`games/four-ponq/Dockerfile` (both in the home-arcade repo).
+See the `build:server` script in `necrobyte-rivals/package.json` and the note in
+`necrobyte-rivals/Dockerfile` (both in the `terrabyte-arcade-games` repo).
 
 If you see one of those errors:
 

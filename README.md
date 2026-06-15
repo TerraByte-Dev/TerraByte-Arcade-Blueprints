@@ -44,6 +44,23 @@ canonical spec: [`terrabyte-arcade/spec/CONTRACT.md`](./terrabyte-arcade/spec/CO
 | **`terrabyte-arcade/`** | The toolkit: the canonical contract, the overlay type surface, Dockerfile templates, and the `verify` CLI. |
 | **[`SUBMIT.md`](./SUBMIT.md)** | How to send your finished game back. |
 
+## Worked examples
+
+Want to see *finished* arcade games — complete, runnable, contract-compliant? Five are
+published as public worked examples (clone them, read them, copy the patterns):
+
+**→ [TerraByte-Dev/terrabyte-arcade-games](https://github.com/TerraByte-Dev/terrabyte-arcade-games)**
+
+| Game | What it shows |
+|---|---|
+| [`necrobyte-rivals`](https://github.com/TerraByte-Dev/terrabyte-arcade-games/tree/main/necrobyte-rivals) | Authoritative `node-ws` netcode + a pure headless sim — the richest multiplayer example |
+| [`terrabyte-sports`](https://github.com/TerraByte-Dev/terrabyte-arcade-games/tree/main/terrabyte-sports) | Phaser 3 client, the session layer (spectate → jump-in → ready), fully synthesized audio |
+| [`platform-byte-racing`](https://github.com/TerraByte-Dev/terrabyte-arcade-games/tree/main/platform-byte-racing) | Pure-sim movement + a determinism / golden-replay test harness |
+| [`byte-casino`](https://github.com/TerraByte-Dev/terrabyte-arcade-games/tree/main/byte-casino) | A single-`server.js` shape + a generic turn/phase Table Engine |
+| [`gauntlet-of-the-mad-byte`](https://github.com/TerraByte-Dev/terrabyte-arcade-games/tree/main/gauntlet-of-the-mad-byte) | A larger co-op sim with a big headless smoke-test suite |
+
+Use them as **references**, not as a fork base — start your own game from this kit.
+
 ## Good to know
 
 - The HOME overlay (`/__arcade/home.js`) only exists on the live arcade — locally it

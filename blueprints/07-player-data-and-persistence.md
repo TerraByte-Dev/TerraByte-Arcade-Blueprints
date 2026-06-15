@@ -79,9 +79,9 @@ async function adoptArcadeName(fallback) {
 }
 ```
 
-**Worked reference:** four-ponq does exactly this in
-`games/four-ponq/src/main.ts` (`adoptArcadeProfileName`) — it pulls the hub name
-on connect and uses it as the player's paddle name. Read-only; a game never
+**Worked reference:** `terrabyte-sports` does exactly this in
+`terrabyte-sports/src/account.ts` (`adoptArcadeName`) — it pulls the hub name
+on connect and uses it as the player's name. Read-only; a game never
 writes `/api/profile` (the hub owns that).
 
 ---

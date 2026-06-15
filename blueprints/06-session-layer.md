@@ -157,8 +157,8 @@ board state at a much lower rate, and "next serve" becomes "next game".
    matchOver`, spectator connections, a FIFO join queue flushed at your
    game's natural round boundary, and the all-ready countdown.
 3. Extend your protocol with: `join`, `ready`, `joinPending`, `seated`,
-   `PlayerView.ready`, `room.countdown` (copy the shapes from four-ponq's
-   `shared/protocol.ts` — in the home-arcade repo).
+   `PlayerView.ready`, `room.countdown` (copy the shapes from the worked examples'
+   `shared/protocol.ts` — see `terrabyte-sports/` in the `terrabyte-arcade-games` repo).
 4. Serve `GET /presence` (the `PresenceInfo` shape above, `no-cache`).
 5. Add the one-line Caddy `handle /presence/<id>` to the hub's site block
    (see the arcade owner[the owner deploy step](./the owner deploy step)apos;s deploy step for deploy steps).
@@ -177,6 +177,5 @@ distinct seats, shared authoritative state, spectator snapshots, deferred
 seating at the next serve, input ownership after seating, countdown cancel
 semantics, bot takeover on disconnect, room reset when the last person
 leaves, and presence correctness at every stage. The reference
-implementation lives in the home-arcade repo under `games/four-ponq/`
-(`server/room.ts`, `server/index.ts`, `src/net/client.ts`) and the hub's
-`src/presence.ts`.
+implementation lives in the worked-examples repo — see `terrabyte-sports/`
+(its `server/` Room + `src/net/` client), which forks this exact session layer.

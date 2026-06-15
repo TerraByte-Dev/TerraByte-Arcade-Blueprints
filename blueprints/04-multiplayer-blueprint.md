@@ -20,9 +20,10 @@ so you don't have to reverse-engineer `four-ponq` to start a new game.
 the arcade owner[03 — Deploy a Game](./the owner deploy step)apos;s deploy step ·
 [05 — Troubleshooting & Gotchas](./05-troubleshooting-and-gotchas.md)
 
-When this doc references real source, it lives **in the home-arcade repo** under
-`games/four-ponq/` — not as a relative link from this folder (the blueprints are
-meant to be self-contained, so paths to the live game are labeled, not linked).
+When this doc references real source, see the public **worked-examples repo**
+[`TerraByte-Dev/terrabyte-arcade-games`](https://github.com/TerraByte-Dev/terrabyte-arcade-games) —
+e.g. the `necrobyte-rivals/` folder (the richest multiplayer example). Paths below are
+labeled, not linked, so this folder stays self-contained.
 
 ---
 
@@ -144,8 +145,8 @@ game locally as a fallback (see [(e)](#e-the-client-netcode)).
 
 ### How four-ponq did it
 
-The pure modules live **in the home-arcade repo** under
-`games/four-ponq/src/sim/`:
+The pure modules live in the **worked-examples repo** under
+`necrobyte-rivals/src/sim/`:
 
 ```
 src/sim/
@@ -220,8 +221,8 @@ you write either side.
 ### One shared file, imported by both ends
 
 There is **exactly one** protocol definition, and **both** the client and the
-server import it. In `four-ponq` it's `games/four-ponq/shared/protocol.ts` (in
-the home-arcade repo). Its header says it best: *"SINGLE SOURCE OF TRUTH.
+server import it. In the worked examples it's `necrobyte-rivals/shared/protocol.ts`
+(in the `terrabyte-arcade-games` repo). Its header says it best: *"SINGLE SOURCE OF TRUTH.
 Imported by BOTH the server and the client. Do not fork or redefine these types
 anywhere else."*
 
@@ -334,9 +335,9 @@ Keep these mentally separate:
 ## (d) The server
 
 The server is one Node process doing two jobs: **serve the static client**, and
-**run the authoritative game** behind a WebSocket. In `four-ponq` these are
-`games/four-ponq/server/index.ts` (the HTTP+WS wiring) and
-`games/four-ponq/server/room.ts` (the game logic), both in the home-arcade repo.
+**run the authoritative game** behind a WebSocket. In the worked examples these are
+`necrobyte-rivals/server/index.ts` (the HTTP+WS wiring) and
+`necrobyte-rivals/server/room.ts` (the game logic), both in the `terrabyte-arcade-games` repo.
 
 ### The HTTP + WebSocket entry point
 
@@ -530,8 +531,8 @@ nginx does for a static game — see the `vite-static`/`plain-html` templates):
 
 The client's job is the inverse of the server's: take the incoming `snap` stream
 and turn it into smooth on-screen motion, while making *your own* input feel
-instant. In `four-ponq` this is `games/four-ponq/src/net/client.ts` (a single
-`NetClient` class) in the home-arcade repo. Crucially, the client **does not
+instant. In the worked examples this is `necrobyte-rivals/src/net/client.ts` (a single
+`NetClient` class) in the `terrabyte-arcade-games` repo. Crucially, the client **does not
 simulate** the ball or other players — it only reads, interpolates, and predicts.
 
 ### Connect to `wss` derived from the page location
@@ -983,8 +984,8 @@ arcade is that one small, verifiable change goes out at a time.
       as any game; `wss` rides the Access cookie because it's same-origin. — [(h)](#h-infrastructure--caddy-cloudflare-and-the-access-wall)
 - [ ] **Idle-stop** the tick loop; watch `docker stats` on the 2-core host. — [(i)](#i-resource-budget-on-the-2-core-host)
 
-> **Worked reference.** Every pattern above is live in `four-ponq` (in the
-> home-arcade repo): `shared/protocol.ts`, `server/index.ts`, `server/room.ts`,
+> **Worked reference.** Every pattern above is live in the worked-examples repo
+> (e.g. `necrobyte-rivals/`): `shared/protocol.ts`, `server/index.ts`, `server/room.ts`,
 > `src/net/client.ts`, `src/sim/*`, `Dockerfile`, `tsconfig.server.json`,
 > `package.json`. When in doubt, read those files — they are the canonical,
 > in-production implementation of this blueprint.
