@@ -86,15 +86,15 @@ Each game has a `terrabyte-arcade.json` in its own directory. When deployed, thi
 
 ```json
 {
-  "id": "four-ponq",
-  "title": "Four Ponq",
-  "subdomain": "four-ponq",
-  "thumbnail": "/assets/games/four-ponq.svg",
+  "id": "my-game",
+  "title": "My Game",
+  "subdomain": "my-game",
+  "thumbnail": "/assets/games/my-game.svg",
   "players": "1-4",
   "tags": ["multiplayer", "action"],
   "accent": "#2c8fd6",
   "memLimitMb": 256,
-  "source": "https://github.com/Deaxohn/four-ponq"
+  "source": "https://github.com/your-username/my-game"
 }
 ```
 
