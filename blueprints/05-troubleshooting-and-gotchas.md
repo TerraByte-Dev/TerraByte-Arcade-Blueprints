@@ -15,7 +15,7 @@ assumes you understand:
 
 - [`01-the-game-contract.md`](./01-the-game-contract.md) — what makes a game
   arcade-compatible (port 3000, bind `0.0.0.0`, the overlay tag, etc.).
-- the arcade owner[`the owner deploy step`](./the owner deploy step)apos;s deploy step — the deploy cycle for any game
+- the arcade owner's deploy step — the deploy cycle for any game
   (static client-only served as files, or a networked server).
 - [`04-multiplayer-blueprint.md`](./04-multiplayer-blueprint.md) — the networked
   shape (one Node process serves the client **and** a `/ws` WebSocket).
@@ -108,7 +108,7 @@ docker ps                                   # confirm it shows a fresh "Up" time
 
 If you only synced files but didn't rebuild, the running container still has the
 old `dist/`. The `--build` flag is what bakes the new files in. (Deploy details:
-the arcade owner[`the owner deploy step`](./the owner deploy step)apos;s deploy step.)
+the arcade owner's deploy step.)
 
 **Sanity check the headers** without a browser at all:
 
@@ -453,7 +453,7 @@ problem is that game's container (jump to
 missing its Cloudflare wiring: a **tunnel ingress entry** *and* a **proxied DNS
 CNAME** for `your-game.terrabyte.vip`. Both are per-game one-time additions —
 see the new-game recipe in the project's CLAUDE.md (in the home-arcade repo) and
-the arcade owner[`the owner deploy step`](./the owner deploy step)apos;s deploy step step 4.
+step 4 of the arcade owner's deploy step.
 A `DNS_PROBE_FINISHED_NXDOMAIN` in the browser (rather than a Cloudflare page)
 means the DNS record is missing or hasn't propagated — give it ~60 seconds, then
 re-check.
@@ -637,9 +637,8 @@ home-arcade repo.
 
 ---
 
-**Related blueprint docs:** [`00-START-HERE.md`](./00-START-HERE.md) ·
+**Related blueprint docs:** [Start here](../README.md) ·
 [`01-the-game-contract.md`](./01-the-game-contract.md) ·
 [`02-wii-home-menu.md`](./02-wii-home-menu.md) ·
-the arcade owner[`the owner deploy step`](./the owner deploy step)apos;s deploy step ·
 [`04-multiplayer-blueprint.md`](./04-multiplayer-blueprint.md). **Related ops
 doc:** `docs/troubleshooting.md` (in the home-arcade repo).

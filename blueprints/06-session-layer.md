@@ -161,7 +161,7 @@ board state at a much lower rate, and "next serve" becomes "next game".
    `shared/protocol.ts` — see `terrabyte-sports/` in the `terrabyte-arcade-games` repo).
 4. Serve `GET /presence` (the `PresenceInfo` shape above, `no-cache`).
 5. Add the one-line Caddy `handle /presence/<id>` to the hub's site block
-   (see the arcade owner[the owner deploy step](./the owner deploy step)apos;s deploy step for deploy steps).
+   (the arcade owner does this as part of the deploy step).
 6. Client: spectator banner + jump-in, ready panel with roster, countdown
    overlay. Keep your offline single-player path working when the socket
    isn't connected.

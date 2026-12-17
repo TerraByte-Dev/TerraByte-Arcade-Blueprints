@@ -35,7 +35,7 @@ Every game **MUST**:
    ```
    The arcade injects the Wii HOME menu — **`Esc` opens it on every game** ("Wii Menu" + "Reset"); on touch devices a floating HOME button does too (it's hidden on keyboard/mouse). Its accent matches the player's hub profile theme. You don't host this file — the `/__arcade/*` route comes free via the `arcade_home` Caddy snippet on every game subdomain.
 
-   Full menu-integration guide + the optional `registerGameMenu` API: [`docs/arcade-menu-integration.md`](../../docs/arcade-menu-integration.md).
+   Full menu-integration guide + the optional `registerGameMenu` API: [`blueprints/02-wii-home-menu.md`](../../blueprints/02-wii-home-menu.md).
 
 Every game **SHOULD**:
 
@@ -47,13 +47,13 @@ Every game **SHOULD**:
     window.addEventListener("arcade:home-open", () => pauseGame());
     window.addEventListener("arcade:home-close", () => resumeGame());
     ```
-    Full guide + the optional `registerGameMenu` API (game-specific pause-menu buttons): [`docs/arcade-menu-integration.md`](../../docs/arcade-menu-integration.md).
+    Full guide + the optional `registerGameMenu` API (game-specific pause-menu buttons): [`blueprints/02-wii-home-menu.md`](../../blueprints/02-wii-home-menu.md).
 13. **Report your roster (multiplayer games).** Push the live player list to the overlay so its Wii **P1–P4 strip** shows who's actually seated (placeholders for empty slots, a CPU tag for bots, `(you)` on the local seat):
     ```js
     window.__arcadeHome?.setPlayers?.(players); // players: { slot?, name?, connected?, isBot?, you? }[]
     ```
-    Guard with `?.` (the overlay is absent in local dev). Single-player games can skip this — the strip stays as four `Open` placeholders. Full API: [`setPlayers`](../../docs/arcade-menu-integration.md#the-optional-player-roster-api-setplayers).
-14. **Scaffold the art brief** so sprites can be generated externally without code changes. Keep an `art/` folder with three files: **`SPRITE-SPEC.md`** (the HOW — art style/direction, per-asset look, exact pixel sizes, the **filename convention**), **`ITEM-LIST.md`** (the WHAT — a flat by-filename checklist with status markers: 🗂 to-generate · 🔄 regen · ✅ forged+wired), and **`AGENTS.md`** (the Codex-facing instructions, auto-read when the owner runs `codex --yolo` in `art/`). Scaffold all three at once by copying the whole [`terrabyte-arcade/templates/art/`](../templates/art/) folder into the game's `art/` (it ships the canonical `AGENTS.md` plus `SPRITE-SPEC.md` + `ITEM-LIST.md` stubs to fill in). The generator is the **`agent-sprite-forge`** Codex skill (`https://github.com/0x0funky/agent-sprite-forge`, driven with `$generate2dsprite`); finished PNGs drop into `art/sprites/` **by filename** and the loader falls back to placeholders until each lands, so the game stays playable mid-art. **Exception:** assets that should be photorealistic (e.g. a casino dealer) get a **`🎞 hyper-real`** flag in the spec — those skip the forge and use a photoreal model instead. Template + optional helpers (`check_sprite_assets.py`, `sprite-forge-output/export_assets.py`): see [`games/necrobyte-rivals/art/`](../../games/necrobyte-rivals/art/). This is the project's standing art pipeline (home-arcade `CLAUDE.md` playbook A) — every game should have it from day one.
+    Guard with `?.` (the overlay is absent in local dev). Single-player games can skip this — the strip stays as four `Open` placeholders. Full API: [`setPlayers` in `arcade-home.d.ts`](./arcade-home.d.ts).
+14. **Scaffold the art brief** so sprites can be generated externally without code changes. Keep an `art/` folder with three files: **`SPRITE-SPEC.md`** (the HOW — art style/direction, per-asset look, exact pixel sizes, the **filename convention**), **`ITEM-LIST.md`** (the WHAT — a flat by-filename checklist with status markers: 🗂 to-generate · 🔄 regen · ✅ forged+wired), and **`AGENTS.md`** (the Codex-facing instructions, auto-read when the owner runs `codex --yolo` in `art/`). Scaffold all three at once by copying the whole [`terrabyte-arcade/templates/art/`](../templates/art/) folder into the game's `art/` (it ships the canonical `AGENTS.md` plus `SPRITE-SPEC.md` + `ITEM-LIST.md` stubs to fill in). The generator is the **`agent-sprite-forge`** Codex skill (`https://github.com/0x0funky/agent-sprite-forge`, driven with `$generate2dsprite`); finished PNGs drop into `art/sprites/` **by filename** and the loader falls back to placeholders until each lands, so the game stays playable mid-art. **Exception:** assets that should be photorealistic (e.g. a casino dealer) get a **`🎞 hyper-real`** flag in the spec — those skip the forge and use a photoreal model instead. A filled-in example: [`necrobyte-rivals/art/`](https://github.com/TerraByte-Dev/terrabyte-arcade-games/tree/main/necrobyte-rivals/art) in the worked-examples repo. This is the project's standing art pipeline (home-arcade `CLAUDE.md` playbook A) — every game should have it from day one.
 
 ## 3. Required files in a game directory
 

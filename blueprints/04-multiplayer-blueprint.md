@@ -5,7 +5,7 @@
 > one live game state. It generalizes the pattern that is **live in production
 > today** in `four-ponq` (the worked example throughout). Read the
 > [game contract](./01-the-game-contract.md) and the static single-player deploy
-> path in the arcade owner[03 — Deploy a Game](./the owner deploy step)apos;s deploy step first if you haven't; this
+> path in the arcade owner's deploy step first if you haven't; this
 > doc adds the network layer on top of them.
 
 This is the hardest of the blueprints, so it is also the most worth doing once,
@@ -14,10 +14,9 @@ defines each term the first time, and gives copy-pasteable TypeScript skeletons
 so you don't have to reverse-engineer `four-ponq` to start a new game.
 
 **Cross-links in this set:**
-[00 — Start Here](./00-START-HERE.md) ·
+[Start here](../README.md) ·
 [01 — The Game Contract](./01-the-game-contract.md) ·
 [02 — The Wii HOME Menu](./02-wii-home-menu.md) ·
-the arcade owner[03 — Deploy a Game](./the owner deploy step)apos;s deploy step ·
 [05 — Troubleshooting & Gotchas](./05-troubleshooting-and-gotchas.md)
 
 When this doc references real source, see the public **worked-examples repo**
@@ -72,7 +71,7 @@ The five load-bearing ideas:
    client bundle (the HTML/JS/CSS the browser downloads) for normal HTTP
    requests, *and* handles the WebSocket upgrade at `/ws`. There is no separate
    "backend" container. This matches the arcade's one-container-per-game rule —
-   see the arcade owner[03 — Deploy a Game](./the owner deploy step)apos;s deploy step.
+   see the arcade owner's deploy step.
 
    > **WebSocket / "WS"**: a persistent two-way connection a browser opens to a
    > server, so messages can flow both directions continuously without re-asking
@@ -716,7 +715,7 @@ files, and never let them diverge.
 ## (g) Build & packaging
 
 A networked game's container is shaped differently from a static one. The static
-path (the arcade owner[03 — Deploy a Game](./the owner deploy step)apos;s deploy step, `vite-static`/`plain-html`
+path (the arcade owner's deploy step, `vite-static`/`plain-html`
 templates) builds the client and serves it with nginx. A networked game builds
 the client **and** compiles the server, and the runtime is **Node, not nginx** —
 because Node is what runs your `/ws` server.
@@ -816,7 +815,7 @@ repo) a static game sets something like `mem_limit: 64m`; give a networked game
 more (`four-ponq` runs at `128m`). Watch real usage with `docker stats` and tune
 — see [(i)](#i-resource-budget-on-the-2-core-host). Also keep the standard arcade
 rules from [01 — The Game Contract](./01-the-game-contract.md) and
-the arcade owner[03 — Deploy a Game](./the owner deploy step)apos;s deploy step: **no published
+the arcade owner's deploy step: **no published
 host ports** (no `ports:` — Caddy reaches the game over the Docker network), and
 in-memory state only (no DB, no volumes).
 
@@ -826,7 +825,7 @@ in-memory state only (no DB, no volumes).
 
 The good news: **WebSockets need no special infrastructure.** A networked game
 deploys exactly like a static one (see
-the arcade owner[03 — Deploy a Game](./the owner deploy step)apos;s deploy step) — the same `reverse_proxy`
+the arcade owner's deploy step) — the same `reverse_proxy`
 block, the same Cloudflare ingress entry, the same proxied DNS record.
 
 ### Caddy and Cloudflare pass WS through transparently
