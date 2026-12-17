@@ -39,7 +39,7 @@ Your human is building a game. Walk through this:
    ```html
    <script src="/__arcade/home.js" defer></script>
    ```
-   The arcade serves this path on every game subdomain (it injects the Wii HOME menu — Esc or the floating HOME button). Don't bundle or host the file yourself, and don't bind `Esc` (the overlay owns it). Optionally pause/resume your game loop on the `arcade:home-open` / `arcade:home-close` window events. See [`docs/arcade-menu-integration.md`](../docs/arcade-menu-integration.md) for the HOME menu + the optional `registerGameMenu` API.
+   The arcade serves this path on every game subdomain (it injects the Wii HOME menu — Esc or the floating HOME button). Don't bundle or host the file yourself, and don't bind `Esc` (the overlay owns it). Optionally pause/resume your game loop on the `arcade:home-open` / `arcade:home-close` window events. See [`blueprints/02-wii-home-menu.md`](../blueprints/02-wii-home-menu.md) for the HOME menu + the optional `registerGameMenu` API.
 6. **Write `terrabyte-arcade.json`** in the game's root. See `spec/manifest.schema.json` for the schema. Required fields: `id`, `title`, `subdomain`, `thumbnail`. Validate it.
 7. **Run `node /path/to/terrabyte-arcade/bin/cli.mjs verify <game-path>`.** Fix anything it complains about. Iterate until it exits 0.
 8. **Hand the result to the arcade operator** — usually as a git repo URL or zip.

@@ -22,7 +22,7 @@ Your `index.html` (the one that ends up in `dist/`) must include:
 <script src="/__arcade/home.js" defer></script>
 ```
 
-The arcade serves this path on every game subdomain — don't bundle or host the file yourself. It adds the Wii HOME menu (Esc / floating HOME button). Optionally pause on the `arcade:home-open` window event and resume on `arcade:home-close`. See `docs/arcade-menu-integration.md` for the HOME menu + the optional `registerGameMenu` API.
+The arcade serves this path on every game subdomain — don't bundle or host the file yourself. It adds the Wii HOME menu (Esc / floating HOME button). Optionally pause on the `arcade:home-open` window event and resume on `arcade:home-close`. See `blueprints/02-wii-home-menu.md` for the HOME menu + the optional `registerGameMenu` API.
 
 ## Memory budget
 
